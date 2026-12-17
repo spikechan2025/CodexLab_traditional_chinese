@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>任務工作台 · CodexLab</title>
+  <link rel="stylesheet" href="/task-board-assets/board.css">
+  <script src="/task-board-assets/board.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="CodexLab 首頁"><span class="brand-mark" aria-hidden="true">✓</span> CodexLab</a>
+      <div class="top-links">
+        <span id="service-status" class="service-status" aria-live="polite">連線檢查中</span>
+        <a href="/docs">API 文件 ↗</a>
+      </div>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="page-heading">
+      <h1>任務工作台</h1>
+    </div>
+    <div class="columns">
+      <section class="panel task-panel" aria-labelledby="list-heading">
+        <div class="panel-heading">
+          <h2 id="list-heading">任務看板</h2>
+          <span id="result-count" class="result-count" aria-live="polite"></span>
+        </div>
+        <form id="search-form" class="search-form" role="search">
+          <label class="sr-only" for="query">搜尋標題或描述</label>
+          <input id="query" type="search" placeholder="搜尋標題或描述">
+          <button class="button secondary" type="submit">搜尋</button>
+        </form>
+        <div class="filters" role="group" aria-label="依任務狀態篩選">
+          <button type="button" class="filter" data-status="" aria-pressed="true">
+            <span>全部任務</span><strong id="count-all">—</strong>
+          </button>
+          <button type="button" class="filter" data-status="open" aria-pressed="false">
+            <span>未完成</span><strong id="count-open">—</strong>
+          </button>
+          <button type="button" class="filter" data-status="done" aria-pressed="false">
+            <span>已完成</span><strong id="count-done">—</strong>
+          </button>
+        </div>
+        <p id="notice" class="notice" role="status" hidden></p>
+        <p id="list-error" class="form-error" role="alert" hidden></p>
+        <div id="task-board" class="task-board" data-filter="" hidden>
+          <p class="drag-hint">拖曳卡片右上角的握把可以排序，也能將任務移到另一欄。</p>
+          <section class="lane" data-lane="open" aria-labelledby="open-heading">
+            <div class="lane-heading">
+              <h3 id="open-heading">未完成</h3>
+              <span class="lane-count"></span>
+            </div>
+            <p class="empty-state" hidden></p>
+            <ul class="task-list"></ul>
+          </section>
+          <section class="lane" data-lane="done" aria-labelledby="done-heading">
+            <div class="lane-heading">
+              <h3 id="done-heading">已完成</h3>
+              <span class="lane-count"></span>
+            </div>
+            <p class="empty-state" hidden></p>
+            <ul class="task-list"></ul>
+          </section>
+        </div>
+      </section>
+      <section class="panel create-panel" aria-labelledby="create-heading">
+        <h2 id="create-heading">新增任務</h2>
+        <form id="create-form">
+          <label for="title">標題 <span class="muted">（必填）</span></label>
+          <input id="title" name="title" required minlength="3" maxlength="80" placeholder="例如：整理會議記錄">
+          <label for="description">描述</label>
+          <textarea id="description" name="description" rows="4" maxlength="200" placeholder="補充要做的事"></textarea>
+          <label for="priority">優先級</label>
+          <select id="priority" name="priority">
+            <option value="low">低</option>
+            <option value="medium" selected>中</option>
+            <option value="high">高</option>
+          </select>
+          <p id="create-error" class="form-error" role="alert" hidden></p>
+          <button class="button primary create-button" type="submit">＋ 新增任務</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="panel-heading">
+      <h2 id="detail-title">任務詳情</h2>
+      <form method="dialog"><button type="submit" class="button secondary">關閉</button></form>
+    </div>
+    <p id="detail-description" class="detail-description"></p>
+    <dl id="detail-fields"></dl>
+  </dialog>
+  <dialog id="edit-dialog" aria-labelledby="edit-heading">
+    <h2 id="edit-heading">編輯任務</h2>
+    <form id="edit-form">
+      <label for="edit-title">標題 <span class="muted">（必填）</span></label>
+      <input id="edit-title" name="title" required minlength="3" maxlength="80" autofocus>
+      <label for="edit-description">描述</label>
+      <textarea id="edit-description" name="description" rows="4" maxlength="200"></textarea>
+      <label for="edit-priority">優先級</label>
+      <select id="edit-priority" name="priority">
+        <option value="low">低</option>
+        <option value="medium">中</option>
+        <option value="high">高</option>
+      </select>
+      <p id="edit-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" id="cancel-edit">取消</button>
+        <button class="button primary" type="submit">儲存變更</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-heading">
+    <h2 id="delete-heading">刪除任務？</h2>
+    <p id="delete-name"></p>
+    <p id="delete-error" class="form-error" role="alert" hidden></p>
+    <form id="delete-form" class="dialog-actions">
+      <button class="button secondary" type="button" id="cancel-delete" autofocus>取消</button>
+      <button class="button danger" type="submit">刪除任務</button>
+    </form>
+  </dialog>
+</body>
+</html>
